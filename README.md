@@ -32,3 +32,7 @@ import '@plunz/storybook/styles.css';
 Use `Theme` once around the adopted area. Pass `accent` to a specific `Button` when it needs a different approved color. Text fields own their label, hint, and error association. Keep labels and errors localized in the consuming app. Wrangler publishes only the static Storybook site on the PLUNZ Cloudflare account; no API or database is required.
 
 See [source](src/README.md), [stories](src/stories/README.md), [components](src/components/README.md), [Storybook configuration](.storybook/README.md), [CI](.github/README.md), and [agent instructions](AGENTS.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
