@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const AllowsNegative: Story = { args: { min: undefined, value: '0', hint: 'Negative values subtract (correction).' } };
 export const WithMax: Story = { args: { min: 0, max: 10, value: '9' } };
+export const DecimalStep: Story = { args: { step: 0.1, value: '0.2', min: 0, hint: 'Steps of 0.1 stay exact: 0.2 plus one step is 0.3.' } };
 export const Error: Story = { args: { error: 'Enter a whole number.', hint: undefined } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Narrow: Story = { render: args => <Frame width={narrow}><Controlled {...args} start={String(args.value)} /></Frame> };

@@ -100,16 +100,16 @@ function ee(e) {
 	}), m;
 }
 // src/components/Card.tsx
-var te = /* @__PURE__ */ f("<section>");
-function ne(e) {
+var k = /* @__PURE__ */ f("<section>");
+function te(e) {
 	let t = e, n = _(e, "surface", "padding", "class", "children");
-	var r = te();
+	var r = k();
 	return d(r, [n, { get class() {
 		return `plz-card plz-card--${t.surface ?? "base"} plz-card--${t.padding ?? "md"} ${t.class ?? ""}`;
 	} }], !0), s(r, () => t.children), r;
 }
 // src/components/Icon.tsx
-var re = /* @__PURE__ */ f("<svg viewBox=\"0 0 24 24\"><path>"), k = {
+var ne = /* @__PURE__ */ f("<svg viewBox=\"0 0 24 24\"><path>"), A = {
 	move: "M7 7h13m-3-3 3 3-3 3M17 17H4m3-3-3 3 3 3",
 	products: "M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4",
 	product: "m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
@@ -128,9 +128,9 @@ var re = /* @__PURE__ */ f("<svg viewBox=\"0 0 24 24\"><path>"), k = {
 	account: "M20 21a8 8 0 0 0-16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
 	check: "m5 12 5 5 9-10",
 	settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"
-}, A = Object.keys(k);
+}, re = Object.keys(A);
 function j(e) {
-	var t = re(), r = t.firstChild;
+	var t = ne(), r = t.firstChild;
 	return a(() => ({
 		e: `plz-icon ${e.class ?? ""}`,
 		t: e.size ?? 20,
@@ -138,7 +138,7 @@ function j(e) {
 		o: e.label ? void 0 : "true",
 		i: e.label ? "img" : void 0,
 		n: e.label,
-		s: k[e.name]
+		s: A[e.name]
 	}), ({ e, t: i, a, o, i: s, n: c, s: l }, d) => {
 		n(t, e, d?.e), i !== d?.t && u(t, "width", i), a !== d?.a && u(t, "height", a), o !== d?.o && u(t, "aria-hidden", o), s !== d?.i && u(t, "role", s), c !== d?.n && u(t, "aria-label", c), l !== d?.s && u(r, "d", l);
 	}), t;
@@ -307,22 +307,30 @@ function X(e) {
 // src/components/NumberStepper.tsx
 var ie = /* @__PURE__ */ f("<div><label class=plz-field__label></label><div class=plz-stepper><button type=button class=plz-stepper__button><span aria-hidden=true>−</span></button><input><button type=button class=plz-stepper__button><span aria-hidden=true>+</span></button></div><!><!>"), ae = /* @__PURE__ */ f("<p class=plz-field__hint>"), oe = /* @__PURE__ */ f("<p class=plz-field__error>");
 function se(e) {
-	let t = g(), r = _(e, "label", "decrementLabel", "incrementLabel", "value", "onValueChange", "min", "max", "step", "hint", "error", "id", "class", "aria-describedby", "aria-invalid", "onInput"), i = () => typeof e.id == "string" ? e.id : t, o = () => `${i()}-hint`, l = () => `${i()}-error`, f = () => e.step ?? 1, p = () => [
+	let t = g(), r = _(e, "label", "decrementLabel", "incrementLabel", "value", "onValueChange", "min", "max", "step", "hint", "error", "id", "class", "aria-describedby", "aria-invalid", "onInput"), i = (t) => {
+		let n = e.onInput;
+		typeof n == "function" ? n(t) : Array.isArray(n) && n[0](n[1], t);
+	}, o = () => typeof e.id == "string" ? e.id : t, l = () => `${o()}-hint`, f = () => `${o()}-error`, p = () => e.step ?? 1, m = () => [
 		e["aria-describedby"],
-		e.hint ? o() : "",
-		e.error ? l() : ""
-	].filter(Boolean).join(" ") || void 0, m = () => {
+		e.hint ? l() : "",
+		e.error ? f() : ""
+	].filter(Boolean).join(" ") || void 0, h = () => {
 		let t = Number(e.value);
 		return Number.isFinite(t) ? t : 0;
-	}, h = (t) => Math.min(e.max ?? Infinity, Math.max(e.min ?? -Infinity, t)), v = (t) => e.onValueChange?.(String(h(m() + t * f())));
-	var y = ie(), b = y.firstChild, x = b.nextSibling, S = x.firstChild, C = S.nextSibling, w = C.nextSibling, T = x.nextSibling, E = T.nextSibling;
-	return s(b, () => e.label), S._$$click = () => v(-1), d(C, [r, {
+	}, v = (t) => Math.min(e.max ?? Infinity, Math.max(e.min ?? -Infinity, t)), y = (e) => {
+		let [t, n] = String(e).split("e");
+		return Math.max(0, (t.split(".")[1]?.length ?? 0) - Number(n ?? 0));
+	}, b = (t) => e.onValueChange?.(String(Number(v(h() + t * p()).toFixed(Math.min(20, Math.max(y(p()), y(h())))))));
+	var x = ie(), S = x.firstChild, C = S.nextSibling, w = C.firstChild, T = w.nextSibling, E = T.nextSibling, D = C.nextSibling, O = D.nextSibling;
+	return s(S, () => e.label), w._$$click = () => b(-1), d(T, [r, {
 		get id() {
-			return i();
+			return o();
 		},
 		class: "plz-stepper__input",
 		type: "number",
-		inputmode: "numeric",
+		get inputmode() {
+			return Number.isInteger(p()) ? "numeric" : "decimal";
+		},
 		get min() {
 			return e.min;
 		},
@@ -330,45 +338,47 @@ function se(e) {
 			return e.max;
 		},
 		get step() {
-			return f();
+			return p();
 		},
 		get value() {
 			return e.value;
 		},
 		get "aria-describedby"() {
-			return p();
+			return m();
 		},
 		get "aria-invalid"() {
 			return e.error ? "true" : e["aria-invalid"];
 		},
-		onInput: (t) => e.onValueChange?.(t.currentTarget.value)
-	}], !1), w._$$click = () => v(1), s(y, (() => {
+		onInput: (t) => {
+			i(t), e.onValueChange?.(t.currentTarget.value);
+		}
+	}], !1), E._$$click = () => b(1), s(x, (() => {
 		var t = c(() => !!e.hint);
 		return () => t() ? (() => {
 			var t = ae();
-			return s(t, () => e.hint), a(() => o(), (e) => {
+			return s(t, () => e.hint), a(() => l(), (e) => {
 				u(t, "id", e);
 			}), t;
 		})() : e.hint;
-	})(), T), s(y, (() => {
+	})(), D), s(x, (() => {
 		var t = c(() => !!e.error);
 		return () => t() ? (() => {
 			var t = oe();
-			return s(t, () => e.error), a(() => l(), (e) => {
+			return s(t, () => e.error), a(() => f(), (e) => {
 				u(t, "id", e);
 			}), t;
 		})() : e.error;
-	})(), E), a(() => ({
+	})(), O), a(() => ({
 		e: `plz-field ${e.class ?? ""}`,
-		t: i(),
+		t: o(),
 		a: e.error ? "true" : void 0,
 		o: e.decrementLabel,
-		i: e.disabled || e.min !== void 0 && m() <= e.min,
+		i: e.disabled || e.min !== void 0 && h() <= e.min,
 		n: e.incrementLabel,
-		s: e.disabled || e.max !== void 0 && m() >= e.max
+		s: e.disabled || e.max !== void 0 && h() >= e.max
 	}), ({ e, t, a: r, o: i, i: a, n: o, s }, c) => {
-		n(y, e, c?.e), t !== c?.t && u(b, "for", t), r !== c?.a && u(x, "data-invalid", r), i !== c?.o && u(S, "aria-label", i), a !== c?.i && u(S, "disabled", a), o !== c?.n && u(w, "aria-label", o), s !== c?.s && u(w, "disabled", s);
-	}), y;
+		n(x, e, c?.e), t !== c?.t && u(S, "for", t), r !== c?.a && u(C, "data-invalid", r), i !== c?.o && u(w, "aria-label", i), a !== c?.i && u(w, "disabled", a), o !== c?.n && u(E, "aria-label", o), s !== c?.s && u(E, "disabled", s);
+	}), x;
 }
 i(["click"]);
 // src/components/SegmentedControl.tsx
@@ -639,4 +649,4 @@ function Le(e) {
 		n(t, e, r);
 	}), t;
 }
-export { Me as Alert, Te as Avatar, Ce as Badge, I as BottomNav, C as Button, ne as Card, K as CardHeader, Ae as Dialog, Le as EmptyState, j as Icon, T as LinkButton, be as List, xe as ListRow, se as NumberStepper, V as PageHeader, de as SegmentedControl, X as SelectField, ee as TextField, x as Theme, N as TopBar, b as accents, A as iconNames, Q as initials };
+export { Me as Alert, Te as Avatar, Ce as Badge, I as BottomNav, C as Button, te as Card, K as CardHeader, Ae as Dialog, Le as EmptyState, j as Icon, T as LinkButton, be as List, xe as ListRow, se as NumberStepper, V as PageHeader, de as SegmentedControl, X as SelectField, ee as TextField, x as Theme, N as TopBar, b as accents, re as iconNames, Q as initials };

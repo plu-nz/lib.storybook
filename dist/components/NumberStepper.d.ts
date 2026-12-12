@@ -6,7 +6,7 @@ export interface NumberStepperProps extends Omit<JSX.InputHTMLAttributes<HTMLInp
     incrementLabel: string;
     /** The current value as text, so an empty field stays empty. */
     value: string | number;
-    /** Called with the new text value from typing and from the buttons. */
+    /** Called with the new text value from typing and from the buttons. A supplied `onInput` is also called, for typing only (not the buttons). */
     onValueChange?: (value: string) => void;
     /** A negative min, or no min, allows negative values. */
     min?: number;
