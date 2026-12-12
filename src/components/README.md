@@ -18,5 +18,6 @@
 - [`Dialog.tsx`](Dialog.tsx) is a native modal dialog with a destructive tone, Escape handling, initial focus on Cancel and focus return.
 - [`Alert.tsx`](Alert.tsx) shows info, success and error notices (`role=status` or `alert`).
 - [`EmptyState.tsx`](EmptyState.tsx) explains an empty list with an optional action.
+- [`Menu.tsx`](Menu.tsx) is a dropdown menu button (WAI-ARIA menu button pattern) with `MenuItem`, `MenuGroup`, `MenuSeparator` and radio items (`checked`); every focusable part is a menu item.
 
 All styles and theme parameters are defined in the [source index](../README.md).

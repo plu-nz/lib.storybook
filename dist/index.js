@@ -1,7 +1,7 @@
-import { Dynamic as e, claimElement as t, className as n, createComponent as r, delegateEvents as i, effect as a, getOwner as o, insert as s, memo as c, ref as l, setAttribute as u, spread as d, template as f } from "@solidjs/web";
-import { For as p, Show as m, createEffect as h, createUniqueId as g, omit as _, onSettled as v } from "solid-js";
+import { Dynamic as e, applyRef as t, claimElement as n, className as r, createComponent as i, delegateEvents as a, effect as o, getOwner as s, insert as c, memo as l, mergeProps as u, readShallow as d, ref as f, setAttribute as p, spread as m, template as h } from "@solidjs/web";
+import { For as g, Show as _, createContext as v, createEffect as y, createSignal as b, createUniqueId as x, flush as S, omit as C, onSettled as w, useContext as T } from "solid-js";
 // src/theme.tsx
-var y = /* @__PURE__ */ f("<div>"), b = [
+var E = /* @__PURE__ */ h("<div>"), D = [
 	"rosewater",
 	"flamingo",
 	"pink",
@@ -17,99 +17,99 @@ var y = /* @__PURE__ */ f("<div>"), b = [
 	"blue",
 	"lavender"
 ];
-function x(e) {
-	var t = y();
-	return s(t, () => e.children), a(() => ({
+function O(e) {
+	var t = E();
+	return c(t, () => e.children), o(() => ({
 		e: `plz-theme ${e.class ?? ""}`,
 		t: e.accent ?? "green",
 		a: e.mode ?? "dark",
 		o: e.shape ?? "square"
-	}), ({ e, t: r, a: i, o: a }, o) => {
-		n(t, e, o?.e), r !== o?.t && u(t, "data-plz-accent", r), i !== o?.a && u(t, "data-plz-mode", i), a !== o?.o && u(t, "data-plz-shape", a);
+	}), ({ e, t: n, a: i, o: a }, o) => {
+		r(t, e, o?.e), n !== o?.t && p(t, "data-plz-accent", n), i !== o?.a && p(t, "data-plz-mode", i), a !== o?.o && p(t, "data-plz-shape", a);
 	}), t;
 }
 // src/components/Button.tsx
-var S = /* @__PURE__ */ f("<button>");
-function C(e) {
-	let t = e, n = _(e, "variant", "accent", "size", "class", "children");
-	var r = S();
-	return d(r, [n, {
+var k = /* @__PURE__ */ h("<button>");
+function A(e) {
+	let t = e, n = C(e, "variant", "accent", "size", "class", "children");
+	var r = k();
+	return m(r, [n, {
 		get class() {
 			return `plz-button plz-button--${t.variant ?? "solid"} plz-button--${t.size ?? "md"} ${t.class ?? ""}`;
 		},
 		get "data-plz-accent"() {
 			return t.accent;
 		}
-	}], !0), s(r, () => t.children), r;
+	}], !0), c(r, () => t.children), r;
 }
 // src/components/LinkButton.tsx
-var w = /* @__PURE__ */ f("<a>");
-function T(e) {
-	let t = e, n = _(e, "variant", "accent", "size", "class", "children");
-	var r = w();
-	return d(r, [n, {
+var j = /* @__PURE__ */ h("<a>");
+function M(e) {
+	let t = e, n = C(e, "variant", "accent", "size", "class", "children");
+	var r = j();
+	return m(r, [n, {
 		get class() {
 			return `plz-button plz-button--${t.variant ?? "solid"} plz-button--${t.size ?? "md"} ${t.class ?? ""}`;
 		},
 		get "data-plz-accent"() {
 			return t.accent;
 		}
-	}], !0), s(r, () => t.children), r;
+	}], !0), c(r, () => t.children), r;
 }
 // src/components/TextField.tsx
-var E = /* @__PURE__ */ f("<div><label class=plz-field__label></label><input><!><!>"), D = /* @__PURE__ */ f("<p class=plz-field__hint>"), O = /* @__PURE__ */ f("<p class=plz-field__error>");
-function ee(e) {
-	let t = g(), r = e, i = _(e, "label", "hint", "error", "id", "class", "aria-describedby", "aria-invalid"), o = () => typeof r.id == "string" ? r.id : t, l = () => `${o()}-hint`, f = () => `${o()}-error`, p = () => [
-		r["aria-describedby"],
-		r.hint ? l() : "",
-		r.error ? f() : ""
+var N = /* @__PURE__ */ h("<div><label class=plz-field__label></label><input><!><!>"), ee = /* @__PURE__ */ h("<p class=plz-field__hint>"), te = /* @__PURE__ */ h("<p class=plz-field__error>");
+function ne(e) {
+	let t = x(), n = e, i = C(e, "label", "hint", "error", "id", "class", "aria-describedby", "aria-invalid"), a = () => typeof n.id == "string" ? n.id : t, s = () => `${a()}-hint`, u = () => `${a()}-error`, d = () => [
+		n["aria-describedby"],
+		n.hint ? s() : "",
+		n.error ? u() : ""
 	].filter(Boolean).join(" ") || void 0;
-	var m = E(), h = m.firstChild, v = h.nextSibling, y = v.nextSibling, b = y.nextSibling;
-	return s(h, () => r.label), d(v, [i, {
+	var f = N(), h = f.firstChild, g = h.nextSibling, _ = g.nextSibling, v = _.nextSibling;
+	return c(h, () => n.label), m(g, [i, {
 		get id() {
-			return o();
+			return a();
 		},
 		class: "plz-field__input",
 		get "aria-describedby"() {
-			return p();
+			return d();
 		},
 		get "aria-invalid"() {
-			return r.error ? "true" : r["aria-invalid"];
+			return n.error ? "true" : n["aria-invalid"];
 		}
-	}], !1), s(m, (() => {
-		var e = c(() => !!r.hint);
+	}], !1), c(f, (() => {
+		var e = l(() => !!n.hint);
 		return () => e() ? (() => {
-			var e = D();
-			return s(e, () => r.hint), a(() => l(), (t) => {
-				u(e, "id", t);
+			var e = ee();
+			return c(e, () => n.hint), o(() => s(), (t) => {
+				p(e, "id", t);
 			}), e;
-		})() : r.hint;
-	})(), y), s(m, (() => {
-		var e = c(() => !!r.error);
+		})() : n.hint;
+	})(), _), c(f, (() => {
+		var e = l(() => !!n.error);
 		return () => e() ? (() => {
-			var e = O();
-			return s(e, () => r.error), a(() => f(), (t) => {
-				u(e, "id", t);
+			var e = te();
+			return c(e, () => n.error), o(() => u(), (t) => {
+				p(e, "id", t);
 			}), e;
-		})() : r.error;
-	})(), b), a(() => ({
-		e: `plz-field ${r.class ?? ""}`,
-		t: o()
-	}), ({ e, t }, r) => {
-		n(m, e, r?.e), t !== r?.t && u(h, "for", t);
-	}), m;
+		})() : n.error;
+	})(), v), o(() => ({
+		e: `plz-field ${n.class ?? ""}`,
+		t: a()
+	}), ({ e, t }, n) => {
+		r(f, e, n?.e), t !== n?.t && p(h, "for", t);
+	}), f;
 }
 // src/components/Card.tsx
-var k = /* @__PURE__ */ f("<section>");
-function te(e) {
-	let t = e, n = _(e, "surface", "padding", "class", "children");
-	var r = k();
-	return d(r, [n, { get class() {
+var re = /* @__PURE__ */ h("<section>");
+function ie(e) {
+	let t = e, n = C(e, "surface", "padding", "class", "children");
+	var r = re();
+	return m(r, [n, { get class() {
 		return `plz-card plz-card--${t.surface ?? "base"} plz-card--${t.padding ?? "md"} ${t.class ?? ""}`;
-	} }], !0), s(r, () => t.children), r;
+	} }], !0), c(r, () => t.children), r;
 }
 // src/components/Icon.tsx
-var ne = /* @__PURE__ */ f("<svg viewBox=\"0 0 24 24\"><path>"), A = {
+var P = /* @__PURE__ */ h("<svg viewBox=\"0 0 24 24\"><path>"), F = {
 	move: "M7 7h13m-3-3 3 3-3 3M17 17H4m3-3-3 3 3 3",
 	products: "M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4",
 	product: "m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
@@ -127,110 +127,111 @@ var ne = /* @__PURE__ */ f("<svg viewBox=\"0 0 24 24\"><path>"), A = {
 	search: "m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14",
 	account: "M20 21a8 8 0 0 0-16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
 	check: "m5 12 5 5 9-10",
+	"sign-out": "M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9",
 	settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"
-}, re = Object.keys(A);
-function j(e) {
-	var t = ne(), r = t.firstChild;
-	return a(() => ({
+}, I = Object.keys(F);
+function L(e) {
+	var t = P(), n = t.firstChild;
+	return o(() => ({
 		e: `plz-icon ${e.class ?? ""}`,
 		t: e.size ?? 20,
 		a: e.size ?? 20,
 		o: e.label ? void 0 : "true",
 		i: e.label ? "img" : void 0,
 		n: e.label,
-		s: A[e.name]
-	}), ({ e, t: i, a, o, i: s, n: c, s: l }, d) => {
-		n(t, e, d?.e), i !== d?.t && u(t, "width", i), a !== d?.a && u(t, "height", a), o !== d?.o && u(t, "aria-hidden", o), s !== d?.i && u(t, "role", s), c !== d?.n && u(t, "aria-label", c), l !== d?.s && u(r, "d", l);
+		s: F[e.name]
+	}), ({ e, t: i, a, o, i: s, n: c, s: l }, u) => {
+		r(t, e, u?.e), i !== u?.t && p(t, "width", i), a !== u?.a && p(t, "height", a), o !== u?.o && p(t, "aria-hidden", o), s !== u?.i && p(t, "role", s), c !== u?.n && p(t, "aria-label", c), l !== u?.s && p(n, "d", l);
 	}), t;
 }
 // src/components/TopBar.tsx
-var M = /* @__PURE__ */ f("<header><div class=plz-topbar__inner><div class=plz-topbar__start></div><div class=plz-topbar__end>");
-function N(e) {
-	let t = _(e, "start", "end", "class", "children");
-	var n = M(), r = n.firstChild.firstChild, i = r.nextSibling;
-	return d(n, [t, { get class() {
+var R = /* @__PURE__ */ h("<header><div class=plz-topbar__inner><div class=plz-topbar__start></div><div class=plz-topbar__end>");
+function z(e) {
+	let t = C(e, "start", "end", "class", "children");
+	var n = R(), r = n.firstChild.firstChild, i = r.nextSibling;
+	return m(n, [t, { get class() {
 		return `plz-topbar ${e.class ?? ""}`;
-	} }], !0), s(r, () => e.start), s(i, () => e.end), n;
+	} }], !0), c(r, () => e.start), c(i, () => e.end), n;
 }
 // src/components/BottomNav.tsx
-var P = /* @__PURE__ */ f("<nav><div class=plz-bottomnav__inner>"), F = /* @__PURE__ */ f("<a class=plz-bottomnav__item><span>");
-function I(e) {
-	var i = P(), c = i.firstChild;
-	return s(c, r(p, {
+var B = /* @__PURE__ */ h("<nav><div class=plz-bottomnav__inner>"), V = /* @__PURE__ */ h("<a class=plz-bottomnav__item><span>");
+function H(e) {
+	var t = B(), a = t.firstChild;
+	return c(a, i(g, {
 		get each() {
 			return e.items;
 		},
 		children: (e) => (() => {
-			var n = F(), i = n.firstChild, c = o();
-			return n._$$click = (t) => e.onClick?.(t), s(n, r(m, {
+			var t = V(), r = t.firstChild, a = s();
+			return t._$$click = (t) => e.onClick?.(t), c(t, i(_, {
 				get when() {
 					return e.icon;
 				},
-				children: (e) => r(j, {
+				children: (e) => i(L, {
 					get name() {
 						return e();
 					},
 					size: 20
 				})
-			}), i), s(i, () => e.label), a(() => ({
+			}), r), c(r, () => e.label), o(() => ({
 				e: e.href,
 				t: e.current ? "page" : void 0
 			}), ({ e, t: r }, i) => {
-				e !== i?.e && u(n, "href", e), r !== i?.t && u(n, "aria-current", r), t(n, c);
-			}), n;
+				e !== i?.e && p(t, "href", e), r !== i?.t && p(t, "aria-current", r), n(t, a);
+			}), t;
 		})()
-	})), a(() => ({
+	})), o(() => ({
 		e: `plz-bottomnav ${e.class ?? ""}`,
 		t: e.label
-	}), ({ e, t }, r) => {
-		n(i, e, r?.e), t !== r?.t && u(i, "aria-label", t);
-	}), i;
+	}), ({ e, t: n }, i) => {
+		r(t, e, i?.e), n !== i?.t && p(t, "aria-label", n);
+	}), t;
 }
-i(["click"]);
+a(["click"]);
 // src/components/PageHeader.tsx
-var L = /* @__PURE__ */ f("<header><div class=plz-pageheader__row><div class=plz-pageheader__text><h1 class=plz-pageheader__title></h1><!>"), R = /* @__PURE__ */ f("<p class=plz-eyebrow><span class=plz-eyebrow__dot aria-hidden=true>"), z = /* @__PURE__ */ f("<p class=plz-pageheader__description>"), B = /* @__PURE__ */ f("<div class=plz-pageheader__actions>");
-function V(e) {
-	var t = L(), r = t.firstChild, i = r.firstChild, o = i.firstChild, l = o.nextSibling;
-	return s(t, () => e.back, r), s(i, (() => {
-		var t = c(() => !!e.eyebrow);
+var U = /* @__PURE__ */ h("<header><div class=plz-pageheader__row><div class=plz-pageheader__text><h1 class=plz-pageheader__title></h1><!>"), W = /* @__PURE__ */ h("<p class=plz-eyebrow><span class=plz-eyebrow__dot aria-hidden=true>"), G = /* @__PURE__ */ h("<p class=plz-pageheader__description>"), K = /* @__PURE__ */ h("<div class=plz-pageheader__actions>");
+function q(e) {
+	var t = U(), n = t.firstChild, i = n.firstChild, a = i.firstChild, s = a.nextSibling;
+	return c(t, () => e.back, n), c(i, (() => {
+		var t = l(() => !!e.eyebrow);
 		return () => t() ? (() => {
-			var t = R();
-			return s(t, () => e.eyebrow, null), t;
+			var t = W();
+			return c(t, () => e.eyebrow, null), t;
 		})() : void 0;
-	})(), o), s(o, () => e.title), s(i, (() => {
-		var t = c(() => !!e.description);
+	})(), a), c(a, () => e.title), c(i, (() => {
+		var t = l(() => !!e.description);
 		return () => t() ? (() => {
-			var t = z();
-			return s(t, () => e.description), t;
+			var t = G();
+			return c(t, () => e.description), t;
 		})() : void 0;
-	})(), l), s(r, (() => {
-		var t = c(() => !!e.actions);
+	})(), s), c(n, (() => {
+		var t = l(() => !!e.actions);
 		return () => t() ? (() => {
-			var t = B();
-			return s(t, () => e.actions), t;
+			var t = K();
+			return c(t, () => e.actions), t;
 		})() : void 0;
-	})(), null), a(() => `plz-pageheader ${e.class ?? ""}`, (e, r) => {
-		n(t, e, r);
+	})(), null), o(() => `plz-pageheader ${e.class ?? ""}`, (e, n) => {
+		r(t, e, n);
 	}), t;
 }
 // src/components/CardHeader.tsx
-var H = /* @__PURE__ */ f("<div><div class=plz-cardheader__text><!><!></div><!>"), U = /* @__PURE__ */ f("<span class=plz-iconbox>"), W = /* @__PURE__ */ f("<p class=plz-cardheader__description>"), G = /* @__PURE__ */ f("<div class=plz-cardheader__aside>");
-function K(t) {
-	var i = H(), o = i.firstChild, l = o.firstChild, u = l.nextSibling, d = o.nextSibling;
-	return s(i, r(m, {
+var J = /* @__PURE__ */ h("<div><div class=plz-cardheader__text><!><!></div><!>"), Y = /* @__PURE__ */ h("<span class=plz-iconbox>"), ae = /* @__PURE__ */ h("<p class=plz-cardheader__description>"), oe = /* @__PURE__ */ h("<div class=plz-cardheader__aside>");
+function se(t) {
+	var n = J(), a = n.firstChild, s = a.firstChild, u = s.nextSibling, d = a.nextSibling;
+	return c(n, i(_, {
 		get when() {
 			return t.icon;
 		},
 		children: (e) => (() => {
-			var t = U();
-			return s(t, r(j, {
+			var t = Y();
+			return c(t, i(L, {
 				get name() {
 					return e();
 				},
 				size: 20
 			})), t;
 		})()
-	}), o), s(o, r(e, {
+	}), a), c(a, i(e, {
 		get component() {
 			return `h${t.level ?? 2}`;
 		},
@@ -241,95 +242,95 @@ function K(t) {
 		get children() {
 			return t.title;
 		}
-	}), l), s(o, (() => {
-		var e = c(() => !!t.description);
+	}), s), c(a, (() => {
+		var e = l(() => !!t.description);
 		return () => e() ? (() => {
-			var e = W();
-			return s(e, () => t.description), e;
+			var e = ae();
+			return c(e, () => t.description), e;
 		})() : void 0;
-	})(), u), s(i, (() => {
-		var e = c(() => !!t.aside);
+	})(), u), c(n, (() => {
+		var e = l(() => !!t.aside);
 		return () => e() ? (() => {
-			var e = G();
-			return s(e, () => t.aside), e;
+			var e = oe();
+			return c(e, () => t.aside), e;
 		})() : void 0;
-	})(), d), a(() => `plz-cardheader ${t.class ?? ""}`, (e, t) => {
-		n(i, e, t);
-	}), i;
+	})(), d), o(() => `plz-cardheader ${t.class ?? ""}`, (e, t) => {
+		r(n, e, t);
+	}), n;
 }
 // src/components/SelectField.tsx
-var q = /* @__PURE__ */ f("<div><label class=plz-field__label></label><div class=plz-field__control><select></select></div><!><!>"), J = /* @__PURE__ */ f("<p class=plz-field__hint>"), Y = /* @__PURE__ */ f("<p class=plz-field__error>");
-function X(e) {
-	let t = g(), i = _(e, "label", "hint", "error", "variant", "id", "class", "aria-describedby", "aria-invalid", "children"), o = () => typeof e.id == "string" ? e.id : t, l = () => `${o()}-hint`, f = () => `${o()}-error`, p = () => [
+var ce = /* @__PURE__ */ h("<div><label class=plz-field__label></label><div class=plz-field__control><select></select></div><!><!>"), le = /* @__PURE__ */ h("<p class=plz-field__hint>"), ue = /* @__PURE__ */ h("<p class=plz-field__error>");
+function de(e) {
+	let t = x(), n = C(e, "label", "hint", "error", "variant", "id", "class", "aria-describedby", "aria-invalid", "children"), a = () => typeof e.id == "string" ? e.id : t, s = () => `${a()}-hint`, u = () => `${a()}-error`, d = () => [
 		e["aria-describedby"],
-		e.hint ? l() : "",
-		e.error ? f() : ""
+		e.hint ? s() : "",
+		e.error ? u() : ""
 	].filter(Boolean).join(" ") || void 0;
-	var m = q(), h = m.firstChild, v = h.nextSibling, y = v.firstChild, b = v.nextSibling, x = b.nextSibling;
-	return s(h, () => e.label), d(y, [i, {
+	var f = ce(), h = f.firstChild, g = h.nextSibling, _ = g.firstChild, v = g.nextSibling, y = v.nextSibling;
+	return c(h, () => e.label), m(_, [n, {
 		get id() {
-			return o();
+			return a();
 		},
 		class: "plz-field__input plz-field__select",
 		get "aria-describedby"() {
-			return p();
+			return d();
 		},
 		get "aria-invalid"() {
 			return e.error ? "true" : e["aria-invalid"];
 		}
-	}], !0), s(y, () => e.children), s(v, r(j, {
+	}], !0), c(_, () => e.children), c(g, i(L, {
 		name: "chevron-down",
 		size: 16,
 		class: "plz-field__chevron"
-	}), null), s(m, (() => {
-		var t = c(() => !!e.hint);
+	}), null), c(f, (() => {
+		var t = l(() => !!e.hint);
 		return () => t() ? (() => {
-			var t = J();
-			return s(t, () => e.hint), a(() => l(), (e) => {
-				u(t, "id", e);
+			var t = le();
+			return c(t, () => e.hint), o(() => s(), (e) => {
+				p(t, "id", e);
 			}), t;
 		})() : e.hint;
-	})(), b), s(m, (() => {
-		var t = c(() => !!e.error);
+	})(), v), c(f, (() => {
+		var t = l(() => !!e.error);
 		return () => t() ? (() => {
-			var t = Y();
-			return s(t, () => e.error), a(() => f(), (e) => {
-				u(t, "id", e);
+			var t = ue();
+			return c(t, () => e.error), o(() => u(), (e) => {
+				p(t, "id", e);
 			}), t;
 		})() : e.error;
-	})(), x), a(() => ({
+	})(), y), o(() => ({
 		e: `plz-field plz-field--${e.variant ?? "field"} ${e.class ?? ""}`,
-		t: o()
-	}), ({ e, t }, r) => {
-		n(m, e, r?.e), t !== r?.t && u(h, "for", t);
-	}), m;
+		t: a()
+	}), ({ e, t }, n) => {
+		r(f, e, n?.e), t !== n?.t && p(h, "for", t);
+	}), f;
 }
 // src/components/NumberStepper.tsx
-var ie = /* @__PURE__ */ f("<div><label class=plz-field__label></label><div class=plz-stepper><button type=button class=plz-stepper__button><span aria-hidden=true>−</span></button><input><button type=button class=plz-stepper__button><span aria-hidden=true>+</span></button></div><!><!>"), ae = /* @__PURE__ */ f("<p class=plz-field__hint>"), oe = /* @__PURE__ */ f("<p class=plz-field__error>");
-function se(e) {
-	let t = g(), r = _(e, "label", "decrementLabel", "incrementLabel", "value", "onValueChange", "min", "max", "step", "hint", "error", "id", "class", "aria-describedby", "aria-invalid", "onInput"), i = (t) => {
+var fe = /* @__PURE__ */ h("<div><label class=plz-field__label></label><div class=plz-stepper><button type=button class=plz-stepper__button><span aria-hidden=true>−</span></button><input><button type=button class=plz-stepper__button><span aria-hidden=true>+</span></button></div><!><!>"), pe = /* @__PURE__ */ h("<p class=plz-field__hint>"), me = /* @__PURE__ */ h("<p class=plz-field__error>");
+function he(e) {
+	let t = x(), n = C(e, "label", "decrementLabel", "incrementLabel", "value", "onValueChange", "min", "max", "step", "hint", "error", "id", "class", "aria-describedby", "aria-invalid", "onInput"), i = (t) => {
 		let n = e.onInput;
 		typeof n == "function" ? n(t) : Array.isArray(n) && n[0](n[1], t);
-	}, o = () => typeof e.id == "string" ? e.id : t, l = () => `${o()}-hint`, f = () => `${o()}-error`, p = () => e.step ?? 1, m = () => [
+	}, a = () => typeof e.id == "string" ? e.id : t, s = () => `${a()}-hint`, u = () => `${a()}-error`, d = () => e.step ?? 1, f = () => [
 		e["aria-describedby"],
-		e.hint ? l() : "",
-		e.error ? f() : ""
+		e.hint ? s() : "",
+		e.error ? u() : ""
 	].filter(Boolean).join(" ") || void 0, h = () => {
 		let t = Number(e.value);
 		return Number.isFinite(t) ? t : 0;
-	}, v = (t) => Math.min(e.max ?? Infinity, Math.max(e.min ?? -Infinity, t)), y = (e) => {
+	}, g = (t) => Math.min(e.max ?? Infinity, Math.max(e.min ?? -Infinity, t)), _ = (e) => {
 		let [t, n] = String(e).split("e");
 		return Math.max(0, (t.split(".")[1]?.length ?? 0) - Number(n ?? 0));
-	}, b = (t) => e.onValueChange?.(String(Number(v(h() + t * p()).toFixed(Math.min(20, Math.max(y(p()), y(h())))))));
-	var x = ie(), S = x.firstChild, C = S.nextSibling, w = C.firstChild, T = w.nextSibling, E = T.nextSibling, D = C.nextSibling, O = D.nextSibling;
-	return s(S, () => e.label), w._$$click = () => b(-1), d(T, [r, {
+	}, v = (t) => e.onValueChange?.(String(Number(g(h() + t * d()).toFixed(Math.min(20, Math.max(_(d()), _(h())))))));
+	var y = fe(), b = y.firstChild, S = b.nextSibling, w = S.firstChild, T = w.nextSibling, E = T.nextSibling, D = S.nextSibling, O = D.nextSibling;
+	return c(b, () => e.label), w._$$click = () => v(-1), m(T, [n, {
 		get id() {
-			return o();
+			return a();
 		},
 		class: "plz-stepper__input",
 		type: "number",
 		get inputmode() {
-			return Number.isInteger(p()) ? "numeric" : "decimal";
+			return Number.isInteger(d()) ? "numeric" : "decimal";
 		},
 		get min() {
 			return e.min;
@@ -338,13 +339,13 @@ function se(e) {
 			return e.max;
 		},
 		get step() {
-			return p();
+			return d();
 		},
 		get value() {
 			return e.value;
 		},
 		get "aria-describedby"() {
-			return m();
+			return f();
 		},
 		get "aria-invalid"() {
 			return e.error ? "true" : e["aria-invalid"];
@@ -352,76 +353,76 @@ function se(e) {
 		onInput: (t) => {
 			i(t), e.onValueChange?.(t.currentTarget.value);
 		}
-	}], !1), E._$$click = () => b(1), s(x, (() => {
-		var t = c(() => !!e.hint);
+	}], !1), E._$$click = () => v(1), c(y, (() => {
+		var t = l(() => !!e.hint);
 		return () => t() ? (() => {
-			var t = ae();
-			return s(t, () => e.hint), a(() => l(), (e) => {
-				u(t, "id", e);
+			var t = pe();
+			return c(t, () => e.hint), o(() => s(), (e) => {
+				p(t, "id", e);
 			}), t;
 		})() : e.hint;
-	})(), D), s(x, (() => {
-		var t = c(() => !!e.error);
+	})(), D), c(y, (() => {
+		var t = l(() => !!e.error);
 		return () => t() ? (() => {
-			var t = oe();
-			return s(t, () => e.error), a(() => f(), (e) => {
-				u(t, "id", e);
+			var t = me();
+			return c(t, () => e.error), o(() => u(), (e) => {
+				p(t, "id", e);
 			}), t;
 		})() : e.error;
-	})(), O), a(() => ({
+	})(), O), o(() => ({
 		e: `plz-field ${e.class ?? ""}`,
-		t: o(),
+		t: a(),
 		a: e.error ? "true" : void 0,
 		o: e.decrementLabel,
 		i: e.disabled || e.min !== void 0 && h() <= e.min,
 		n: e.incrementLabel,
 		s: e.disabled || e.max !== void 0 && h() >= e.max
-	}), ({ e, t, a: r, o: i, i: a, n: o, s }, c) => {
-		n(x, e, c?.e), t !== c?.t && u(S, "for", t), r !== c?.a && u(C, "data-invalid", r), i !== c?.o && u(w, "aria-label", i), a !== c?.i && u(w, "disabled", a), o !== c?.n && u(E, "aria-label", o), s !== c?.s && u(E, "disabled", s);
-	}), x;
+	}), ({ e, t, a: n, o: i, i: a, n: o, s }, c) => {
+		r(y, e, c?.e), t !== c?.t && p(b, "for", t), n !== c?.a && p(S, "data-invalid", n), i !== c?.o && p(w, "aria-label", i), a !== c?.i && p(w, "disabled", a), o !== c?.n && p(E, "aria-label", o), s !== c?.s && p(E, "disabled", s);
+	}), y;
 }
-i(["click"]);
+a(["click"]);
 // src/components/SegmentedControl.tsx
-var ce = /* @__PURE__ */ f("<div role=group>"), le = /* @__PURE__ */ f("<button type=button class=plz-segmented__option><!><!>"), ue = /* @__PURE__ */ f("<span class=plz-segmented__count>");
-function de(e) {
-	var t = ce();
-	return s(t, r(p, {
+var ge = /* @__PURE__ */ h("<div role=group>"), _e = /* @__PURE__ */ h("<button type=button class=plz-segmented__option><!><!>"), ve = /* @__PURE__ */ h("<span class=plz-segmented__count>");
+function ye(e) {
+	var t = ge();
+	return c(t, i(g, {
 		get each() {
 			return e.options;
 		},
 		children: (t) => (() => {
-			var n = le(), r = n.firstChild, i = r.nextSibling;
-			return n._$$click = () => e.onChange(t.value), s(n, () => t.label, r), s(n, (() => {
-				var e = c(() => t.count !== void 0);
+			var n = _e(), r = n.firstChild, i = r.nextSibling;
+			return n._$$click = () => e.onChange(t.value), c(n, () => t.label, r), c(n, (() => {
+				var e = l(() => t.count !== void 0);
 				return () => e() ? (() => {
-					var e = ue();
-					return s(e, () => t.count), e;
+					var e = ve();
+					return c(e, () => t.count), e;
 				})() : void 0;
-			})(), i), a(() => t.value === e.value ? "true" : "false", (e) => {
-				u(n, "aria-pressed", e);
+			})(), i), o(() => t.value === e.value ? "true" : "false", (e) => {
+				p(n, "aria-pressed", e);
 			}), n;
 		})()
-	})), a(() => ({
+	})), o(() => ({
 		e: `plz-segmented ${e.class ?? ""}`,
 		t: e.label
-	}), ({ e, t: r }, i) => {
-		n(t, e, i?.e), r !== i?.t && u(t, "aria-label", r);
+	}), ({ e, t: n }, i) => {
+		r(t, e, i?.e), n !== i?.t && p(t, "aria-label", n);
 	}), t;
 }
-i(["click"]);
+a(["click"]);
 // src/components/List.tsx
-var fe = /* @__PURE__ */ f("<ul>"), pe = /* @__PURE__ */ f("<span class=plz-row__leading>"), me = /* @__PURE__ */ f("<span class=plz-row__text><span class=plz-row__title></span><!><!>"), he = /* @__PURE__ */ f("<span class=plz-row__trailing>"), ge = /* @__PURE__ */ f("<li class=plz-list__item>"), Z = /* @__PURE__ */ f("<span class=plz-row__description>"), _e = /* @__PURE__ */ f("<span class=\"plz-row__trailing plz-row__end\"><!><!>"), ve = /* @__PURE__ */ f("<strong class=plz-row__value>"), ye = /* @__PURE__ */ f("<span class=plz-row__caption>");
-function be(e) {
-	let t = _(e, "class", "children");
-	var n = fe();
-	return d(n, [t, { get class() {
+var be = /* @__PURE__ */ h("<ul>"), xe = /* @__PURE__ */ h("<span class=plz-row__leading>"), Se = /* @__PURE__ */ h("<span class=plz-row__text><span class=plz-row__title></span><!><!>"), Ce = /* @__PURE__ */ h("<span class=plz-row__trailing>"), we = /* @__PURE__ */ h("<li class=plz-list__item>"), X = /* @__PURE__ */ h("<span class=plz-row__description>"), Te = /* @__PURE__ */ h("<span class=\"plz-row__trailing plz-row__end\"><!><!>"), Ee = /* @__PURE__ */ h("<strong class=plz-row__value>"), De = /* @__PURE__ */ h("<span class=plz-row__caption>");
+function Oe(e) {
+	let t = C(e, "class", "children");
+	var n = be();
+	return m(n, [t, { get class() {
 		return `plz-list ${e.class ?? ""}`;
-	} }], !0), s(n, () => e.children), n;
+	} }], !0), c(n, () => e.children), n;
 }
-function xe(t) {
+function ke(t) {
 	let n = () => t.href === void 0 ? t.onClick ? "button" : "div" : "a";
-	var i = ge();
-	return s(i, r(e, {
+	var r = we();
+	return c(r, i(e, {
 		get component() {
 			return n();
 		},
@@ -439,133 +440,133 @@ function xe(t) {
 		},
 		get children() {
 			return [
-				r(m, {
+				i(_, {
 					get when() {
 						return t.leading;
 					},
 					get children() {
-						var e = pe();
-						return s(e, () => t.leading), e;
+						var e = xe();
+						return c(e, () => t.leading), e;
 					}
 				}),
 				(() => {
-					var e = me(), n = e.firstChild, r = n.nextSibling, i = r.nextSibling;
-					return s(n, () => t.title), s(e, (() => {
-						var e = c(() => !!t.description);
+					var e = Se(), n = e.firstChild, r = n.nextSibling, i = r.nextSibling;
+					return c(n, () => t.title), c(e, (() => {
+						var e = l(() => !!t.description);
 						return () => e() ? (() => {
-							var e = Z();
-							return s(e, () => t.description), e;
+							var e = X();
+							return c(e, () => t.description), e;
 						})() : void 0;
-					})(), r), s(e, (() => {
-						var e = c(() => !!t.detail);
+					})(), r), c(e, (() => {
+						var e = l(() => !!t.detail);
 						return () => e() ? (() => {
-							var e = Z();
-							return s(e, () => t.detail), e;
+							var e = X();
+							return c(e, () => t.detail), e;
 						})() : void 0;
 					})(), i), e;
 				})(),
-				r(m, {
+				i(_, {
 					get when() {
 						return t.trailing;
 					},
 					get fallback() {
-						return r(m, {
+						return i(_, {
 							get when() {
 								return t.value !== void 0 || t.caption;
 							},
 							get children() {
-								var e = _e(), n = e.firstChild, r = n.nextSibling;
-								return s(e, (() => {
-									var e = c(() => t.value !== void 0);
+								var e = Te(), n = e.firstChild, r = n.nextSibling;
+								return c(e, (() => {
+									var e = l(() => t.value !== void 0);
 									return () => e() ? (() => {
-										var e = ve();
-										return s(e, () => t.value), e;
+										var e = Ee();
+										return c(e, () => t.value), e;
 									})() : void 0;
-								})(), n), s(e, (() => {
-									var e = c(() => !!t.caption);
+								})(), n), c(e, (() => {
+									var e = l(() => !!t.caption);
 									return () => e() ? (() => {
-										var e = ye();
-										return s(e, () => t.caption), e;
+										var e = De();
+										return c(e, () => t.caption), e;
 									})() : void 0;
 								})(), r), e;
 							}
 						});
 					},
 					get children() {
-						var e = he();
-						return s(e, () => t.trailing), e;
+						var e = Ce();
+						return c(e, () => t.trailing), e;
 					}
 				})
 			];
 		}
-	})), i;
+	})), r;
 }
 // src/components/Badge.tsx
-var Se = /* @__PURE__ */ f("<span>");
-function Ce(e) {
-	let t = _(e, "tone", "class", "children");
-	var n = Se();
-	return d(n, [t, { get class() {
+var Ae = /* @__PURE__ */ h("<span>");
+function je(e) {
+	let t = C(e, "tone", "class", "children");
+	var n = Ae();
+	return m(n, [t, { get class() {
 		return `plz-badge plz-badge--${e.tone ?? "neutral"} ${e.class ?? ""}`;
-	} }], !0), s(n, () => e.children), n;
+	} }], !0), c(n, () => e.children), n;
 }
 // src/components/Avatar.tsx
-var we = /* @__PURE__ */ f("<span>");
-function Q(e) {
+var Me = /* @__PURE__ */ h("<span>");
+function Z(e) {
 	let t = e.trim();
 	if (!t) return "?";
 	let n = (t.includes("@") ? t.split("@")[0] : t).split(/[\s._-]+/).filter(Boolean);
 	return (n.length > 1 ? n[0][0] + n[1][0] : (n[0] ?? t).slice(0, 2)).toUpperCase();
 }
-function Te(e) {
-	var t = we();
-	return s(t, () => Q(e.name)), a(() => ({
+function Ne(e) {
+	var t = Me();
+	return c(t, () => Z(e.name)), o(() => ({
 		e: `plz-avatar plz-avatar--${e.size ?? "md"} ${e.class ?? ""}`,
 		t: e.label ? void 0 : "true",
 		a: e.label ? "img" : void 0,
 		o: e.label
-	}), ({ e, t: r, a: i, o: a }, o) => {
-		n(t, e, o?.e), r !== o?.t && u(t, "aria-hidden", r), i !== o?.a && u(t, "role", i), a !== o?.o && u(t, "aria-label", a);
+	}), ({ e, t: n, a: i, o: a }, o) => {
+		r(t, e, o?.e), n !== o?.t && p(t, "aria-hidden", n), i !== o?.a && p(t, "role", i), a !== o?.o && p(t, "aria-label", a);
 	}), t;
 }
 // src/components/Dialog.tsx
-var Ee = /* @__PURE__ */ f("<dialog class=plz-dialog>"), De = /* @__PURE__ */ f("<div class=plz-dialog__panel><h2 class=plz-dialog__title></h2><!><div class=plz-dialog__actions><!><!>"), Oe = /* @__PURE__ */ f("<p class=plz-dialog__description>"), ke = /* @__PURE__ */ f("<div class=plz-dialog__body>");
-function Ae(e) {
-	let t = g(), n, i = null;
-	h(() => e.open, (e) => {
-		if (e) i = document.activeElement instanceof HTMLElement ? document.activeElement : null, typeof n.showModal == "function" ? n.open || n.showModal() : n.setAttribute("open", ""), n.querySelector("[data-plz-initial]")?.focus();
+var Pe = /* @__PURE__ */ h("<dialog class=plz-dialog>"), Fe = /* @__PURE__ */ h("<div class=plz-dialog__panel><h2 class=plz-dialog__title></h2><!><div class=plz-dialog__actions><!><!>"), Ie = /* @__PURE__ */ h("<p class=plz-dialog__description>"), Le = /* @__PURE__ */ h("<div class=plz-dialog__body>");
+function Re(e) {
+	let t = x(), n, r = null;
+	y(() => e.open, (e) => {
+		if (e) r = document.activeElement instanceof HTMLElement ? document.activeElement : null, typeof n.showModal == "function" ? n.open || n.showModal() : n.setAttribute("open", ""), n.querySelector("[data-plz-initial]")?.focus();
 		else {
 			typeof n.close == "function" && n.open ? n.close() : n.removeAttribute("open");
-			let e = i;
-			i = null, e?.isConnected && e.focus();
+			let e = r;
+			r = null, e?.isConnected && e.focus();
 		}
-	}), v(() => () => {
+	}), w(() => () => {
 		n.open && typeof n.close == "function" && n.close();
 	});
-	var o = Ee();
-	o._$$click = (t) => {
+	var a = Pe();
+	a._$$click = (t) => {
 		t.target === n && !e.busy && e.onClose();
-	}, o.addEventListener("cancel", (t) => {
+	}, a.addEventListener("cancel", (t) => {
 		t.preventDefault(), e.busy || e.onClose();
-	}), u(o, "aria-labelledby", `${t}-title`);
-	var d = n;
-	return typeof d == "function" || Array.isArray(d) ? l(() => d, o) : n = o, s(o, (() => {
-		var n = c(() => !!e.open);
+	}), p(a, "aria-labelledby", `${t}-title`);
+	var s = n;
+	return typeof s == "function" || Array.isArray(s) ? f(() => s, a) : n = a, c(a, (() => {
+		var n = l(() => !!e.open);
 		return () => n() ? (() => {
-			var n = De(), i = n.firstChild, a = i.nextSibling, o = a.nextSibling, l = o.firstChild, d = l.nextSibling;
-			return u(i, "id", `${t}-title`), s(i, () => e.title), s(n, (() => {
-				var n = c(() => !!e.description);
+			var n = Fe(), r = n.firstChild, a = r.nextSibling, o = a.nextSibling, s = o.firstChild, u = s.nextSibling;
+			return p(r, "id", `${t}-title`), c(r, () => e.title), c(n, (() => {
+				var n = l(() => !!e.description);
 				return () => n() ? (() => {
-					var n = Oe();
-					return u(n, "id", `${t}-description`), s(n, () => e.description), n;
+					var n = Ie();
+					return p(n, "id", `${t}-description`), c(n, () => e.description), n;
 				})() : void 0;
-			})(), a), s(n, (() => {
-				var t = c(() => !!e.children);
+			})(), a), c(n, (() => {
+				var t = l(() => !!e.children);
 				return () => t() ? (() => {
-					var t = ke();
-					return s(t, () => e.children), t;
+					var t = Le();
+					return c(t, () => e.children), t;
 				})() : void 0;
-			})(), o), s(o, r(C, {
+			})(), o), c(o, i(A, {
 				type: "button",
 				variant: "outline",
 				"data-plz-initial": !0,
@@ -576,7 +577,7 @@ function Ae(e) {
 				get children() {
 					return e.cancelLabel;
 				}
-			}), l), s(o, r(C, {
+			}), s), c(o, i(A, {
 				type: "button",
 				variant: "solid",
 				get accent() {
@@ -589,64 +590,241 @@ function Ae(e) {
 				get children() {
 					return e.confirmLabel;
 				}
-			}), d), n;
+			}), u), n;
 		})() : void 0;
-	})()), a(() => e.description ? `${t}-description` : void 0, (e) => {
-		u(o, "aria-describedby", e);
-	}), o;
+	})()), o(() => e.description ? `${t}-description` : void 0, (e) => {
+		p(a, "aria-describedby", e);
+	}), a;
 }
-i(["click"]);
+a(["click"]);
 // src/components/Alert.tsx
-var $ = /* @__PURE__ */ f("<div><div class=plz-alert__body>"), je = /* @__PURE__ */ f("<p class=plz-alert__title>");
-function Me(e) {
-	let t = () => e.tone ?? "info", n = _(e, "tone", "title", "class", "children", "role");
-	var r = $(), i = r.firstChild;
-	return d(r, [n, {
+var ze = /* @__PURE__ */ h("<div><div class=plz-alert__body>"), Be = /* @__PURE__ */ h("<p class=plz-alert__title>");
+function Ve(e) {
+	let t = () => e.tone ?? "info", n = C(e, "tone", "title", "class", "children", "role");
+	var r = ze(), i = r.firstChild;
+	return m(r, [n, {
 		get role() {
 			return t() === "error" ? "alert" : "status";
 		},
 		get class() {
 			return `plz-alert plz-alert--${t()} ${e.class ?? ""}`;
 		}
-	}], !0), s(r, (() => {
-		var t = c(() => !!e.title);
+	}], !0), c(r, (() => {
+		var t = l(() => !!e.title);
 		return () => t() ? (() => {
-			var t = je();
-			return s(t, () => e.title), t;
+			var t = Be();
+			return c(t, () => e.title), t;
 		})() : void 0;
-	})(), i), s(i, () => e.children), r;
+	})(), i), c(i, () => e.children), r;
 }
 // src/components/EmptyState.tsx
-var Ne = /* @__PURE__ */ f("<div><!><div class=plz-empty__message></div><!>"), Pe = /* @__PURE__ */ f("<span class=plz-iconbox>"), Fe = /* @__PURE__ */ f("<p class=plz-empty__title>"), Ie = /* @__PURE__ */ f("<div class=plz-empty__action>");
-function Le(e) {
-	var t = Ne(), i = t.firstChild, o = i.nextSibling, l = o.nextSibling;
-	return s(t, r(m, {
+var He = /* @__PURE__ */ h("<div><!><div class=plz-empty__message></div><!>"), Q = /* @__PURE__ */ h("<span class=plz-iconbox>"), Ue = /* @__PURE__ */ h("<p class=plz-empty__title>"), We = /* @__PURE__ */ h("<div class=plz-empty__action>");
+function Ge(e) {
+	var t = He(), n = t.firstChild, a = n.nextSibling, s = a.nextSibling;
+	return c(t, i(_, {
 		get when() {
 			return e.icon;
 		},
 		children: (e) => (() => {
-			var t = Pe();
-			return s(t, r(j, {
+			var t = Q();
+			return c(t, i(L, {
 				get name() {
 					return e();
 				},
 				size: 20
 			})), t;
 		})()
-	}), i), s(t, (() => {
-		var t = c(() => !!e.title);
+	}), n), c(t, (() => {
+		var t = l(() => !!e.title);
 		return () => t() ? (() => {
-			var t = Fe();
-			return s(t, () => e.title), t;
+			var t = Ue();
+			return c(t, () => e.title), t;
 		})() : void 0;
-	})(), o), s(o, () => e.children), s(t, (() => {
-		var t = c(() => !!e.action);
+	})(), a), c(a, () => e.children), c(t, (() => {
+		var t = l(() => !!e.action);
 		return () => t() ? (() => {
-			var t = Ie();
-			return s(t, () => e.action), t;
+			var t = We();
+			return c(t, () => e.action), t;
 		})() : void 0;
-	})(), l), a(() => `plz-empty ${e.class ?? ""}`, (e, r) => {
-		n(t, e, r);
+	})(), s), o(() => `plz-empty ${e.class ?? ""}`, (e, n) => {
+		r(t, e, n);
 	}), t;
 }
-export { Me as Alert, Te as Avatar, Ce as Badge, I as BottomNav, C as Button, te as Card, K as CardHeader, Ae as Dialog, Le as EmptyState, j as Icon, T as LinkButton, be as List, xe as ListRow, se as NumberStepper, V as PageHeader, de as SegmentedControl, X as SelectField, ee as TextField, x as Theme, N as TopBar, b as accents, re as iconNames, Q as initials };
+// src/components/Menu.tsx
+var Ke = /* @__PURE__ */ h("<span>"), qe = /* @__PURE__ */ h("<div><div role=menu>"), Je = /* @__PURE__ */ h("<span class=plz-menu__item-text>"), Ye = /* @__PURE__ */ h("<div role=separator class=plz-menu__separator>"), Xe = /* @__PURE__ */ h("<div role=group class=plz-menu__group><div role=presentation class=plz-menu__group-label>"), $ = v(), Ze = "[role=\"menuitem\"]:not(:disabled), [role=\"menuitemradio\"]:not(:disabled)";
+function Qe(e) {
+	let n = x(), [a, s] = b(!1), l, u, m, h = () => Array.from(m.querySelectorAll(Ze)), g = (e) => {
+		let t = h();
+		t[(e + t.length) % t.length]?.focus();
+	}, v = (t) => {
+		t !== a() && (s(t), e.onOpenChange?.(t));
+	}, C = () => {
+		m.style.removeProperty("--plz-menu-shift");
+		let e = m.getBoundingClientRect(), t = e.left < 8 ? 8 - e.left : e.right > window.innerWidth - 8 ? window.innerWidth - 8 - e.right : 0;
+		t && m.style.setProperty("--plz-menu-shift", `${t}px`);
+	}, w = (e) => {
+		v(!0), S(), C(), g(e === "first" ? 0 : -1);
+	}, T = (e) => {
+		v(!1), e && u.focus();
+	};
+	y(() => a(), (e) => {
+		if (!e) return;
+		let t = (e) => {
+			l.contains(e.target) || T(!1);
+		};
+		return document.addEventListener("pointerdown", t), () => document.removeEventListener("pointerdown", t);
+	});
+	let E = (e) => {
+		let t = e.target, n = m.contains(t);
+		if (e.key === "Escape" && a()) {
+			e.preventDefault(), T(!0);
+			return;
+		}
+		if (e.key === "Tab" && a()) {
+			T(n);
+			return;
+		}
+		if (!n) {
+			(e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), w(e.key === "ArrowDown" ? "first" : "last"));
+			return;
+		}
+		let r = h().indexOf(t), i = {
+			ArrowDown: r + 1,
+			ArrowUp: r < 0 ? -1 : r - 1,
+			Home: 0,
+			End: -1
+		};
+		e.key in i && (e.preventDefault(), g(i[e.key]));
+	};
+	var D = qe(), O = D.firstChild;
+	D._$$focusout = (e) => {
+		let t = e.relatedTarget;
+		a() && t && !l.contains(t) && T(!1);
+	}, D._$$keydown = E;
+	var k = l;
+	typeof k == "function" || Array.isArray(k) ? f(() => k, D) : l = D, c(D, i(A, {
+		ref(e) {
+			var n = u;
+			typeof n == "function" || Array.isArray(n) ? t(n, e) : u = e;
+		},
+		type: "button",
+		id: `${n}-trigger`,
+		get variant() {
+			return e.variant ?? "ghost";
+		},
+		get accent() {
+			return e.accent;
+		},
+		get size() {
+			return e.size;
+		},
+		class: "plz-menu__trigger",
+		"aria-haspopup": "menu",
+		get "aria-expanded"() {
+			return a() ? "true" : "false";
+		},
+		"aria-controls": `${n}-panel`,
+		onClick: () => {
+			a() ? T(!1) : w("first");
+		},
+		get children() {
+			return [
+				i(_, {
+					get when() {
+						return e.icon;
+					},
+					children: (e) => i(L, { get name() {
+						return e();
+					} })
+				}),
+				(() => {
+					var t = Ke();
+					return c(t, () => e.label), o(() => d(e.collapseLabel ? "plz-menu__label plz-menu__label--collapse" : "plz-menu__label"), (e, n) => {
+						r(t, e, n);
+					}), t;
+				})(),
+				i(L, {
+					name: "chevron-down",
+					size: 16
+				})
+			];
+		}
+	}), O), p(O, "id", `${n}-panel`), p(O, "aria-labelledby", `${n}-trigger`);
+	var j = m;
+	return typeof j == "function" || Array.isArray(j) ? f(() => j, O) : m = O, c(O, i($, {
+		value: { close: () => T(!0) },
+		get children() {
+			return e.children;
+		}
+	})), o(() => ({
+		e: `plz-menu ${e.class ?? ""}`,
+		t: !a(),
+		a: `plz-menu__panel plz-menu__panel--${e.align ?? "end"}`
+	}), ({ e, t, a: n }, i) => {
+		r(D, e, i?.e), t !== i?.t && p(O, "hidden", t), r(O, n, i?.a);
+	}), D;
+}
+function $e(t) {
+	let n = T($), r = C(t, "icon", "tone", "href", "onSelect", "keepOpen", "checked", "class", "children", "onClick");
+	return i(e, u({ get component() {
+		return t.href === void 0 ? "button" : "a";
+	} }, r, {
+		get href() {
+			return t.href;
+		},
+		get type() {
+			return t.href === void 0 ? "button" : void 0;
+		},
+		get role() {
+			return t.checked === void 0 ? "menuitem" : "menuitemradio";
+		},
+		get "aria-checked"() {
+			return l(() => t.checked === void 0)() ? void 0 : t.checked ? "true" : "false";
+		},
+		tabindex: "-1",
+		get class() {
+			return `plz-menu__item plz-menu__item--${t.tone ?? "default"} ${t.class ?? ""}`;
+		},
+		onClick: (e) => {
+			t.onClick?.(e), t.onSelect?.(), t.keepOpen || n.close();
+		},
+		get children() {
+			return [
+				i(_, {
+					get when() {
+						return t.icon;
+					},
+					children: (e) => i(L, { get name() {
+						return e();
+					} })
+				}),
+				(() => {
+					var e = Je();
+					return c(e, () => t.children), e;
+				})(),
+				i(_, {
+					get when() {
+						return t.checked;
+					},
+					get children() {
+						return i(L, {
+							name: "check",
+							size: 18,
+							class: "plz-menu__check"
+						});
+					}
+				})
+			];
+		}
+	}));
+}
+function et() {
+	return Ye();
+}
+function tt(e) {
+	let t = x();
+	var n = Xe(), r = n.firstChild;
+	return p(n, "aria-labelledby", t), p(r, "id", t), c(r, () => e.label), c(n, () => e.children, null), n;
+}
+a(["keydown", "focusout"]);
+export { Ve as Alert, Ne as Avatar, je as Badge, H as BottomNav, A as Button, ie as Card, se as CardHeader, Re as Dialog, Ge as EmptyState, L as Icon, M as LinkButton, Oe as List, ke as ListRow, Qe as Menu, tt as MenuGroup, $e as MenuItem, et as MenuSeparator, he as NumberStepper, q as PageHeader, ye as SegmentedControl, de as SelectField, ne as TextField, O as Theme, z as TopBar, D as accents, I as iconNames, Z as initials };

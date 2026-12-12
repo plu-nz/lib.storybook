@@ -125,3 +125,20 @@
 .plz-dialog__description{margin:var(--plz-space-3) 0 0;color:var(--plz-muted)}
 .plz-dialog__body{margin-top:var(--plz-space-4)}
 .plz-dialog__actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:var(--plz-space-3);margin-top:var(--plz-space-6)}
+.plz-menu{position:relative;display:inline-flex}
+@media(max-width:480px){.plz-menu__label--collapse{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.plz-menu__panel{position:absolute;top:calc(100% + var(--plz-space-1));z-index:30;box-sizing:border-box;width:max-content;min-width:min(240px,calc(100vw - 16px));max-width:min(320px,calc(100vw - 16px));max-height:min(70vh,480px);overflow-y:auto;padding:var(--plz-space-2);border:1px solid var(--plz-line);border-radius:var(--plz-radius);background:var(--plz-surface);color:var(--plz-text);box-shadow:0 8px 24px color-mix(in srgb,var(--plz-bg) 60%,transparent);transform:translateX(var(--plz-menu-shift,0px));animation:plz-menu-in .12s ease-out}
+.plz-menu__panel[hidden]{display:none}
+.plz-menu__panel--end{right:0}.plz-menu__panel--start{left:0}
+@keyframes plz-menu-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.plz-menu__panel{animation:none}}
+.plz-menu__item{display:flex;width:100%;min-height:44px;align-items:center;gap:var(--plz-space-3);padding:10px 12px;border:0;border-radius:var(--plz-radius-sm);background:transparent;color:inherit;font:inherit;font-size:.875rem;text-align:start;text-decoration:none;cursor:pointer}
+.plz-menu__item-text{min-width:0;flex:1;overflow-wrap:anywhere}
+.plz-menu__item:hover:not(:disabled),.plz-menu__item:focus-visible{background:var(--plz-line)}
+.plz-menu__item:focus-visible{outline:2px solid var(--plz-focus);outline-offset:-2px}
+.plz-menu__item:disabled{opacity:.5;cursor:not-allowed}
+.plz-menu__item--destructive .plz-icon{color:var(--plz-red)}
+.plz-menu__separator{height:1px;margin:var(--plz-space-2) 0;background:var(--plz-line)}
+.plz-menu__group-label{padding:var(--plz-space-2) 12px var(--plz-space-1);color:var(--plz-muted);font-size:.75rem;font-weight:700}
+.plz-menu__check{flex:none;color:var(--plz-accent)}
+.plz-menu__item[aria-checked=true]{font-weight:700}

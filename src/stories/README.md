@@ -20,6 +20,7 @@
 - [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive and open-on-load dialogs.
 - [`Alert.stories.tsx`](Alert.stories.tsx) previews info, success and error tones.
 - [`EmptyState.stories.tsx`](EmptyState.stories.tsx) previews message, title, icon and action.
+- [`Menu.stories.tsx`](Menu.stories.tsx) previews the Account menu (language radio items, a Privacy item that opens a Dialog, Sign out), alignment, actions, and narrow and wide bars.
 - [`Frame.tsx`](Frame.tsx) is the shared story wrapper that sets the Theme and a width.
 
 Run `pnpm storybook` from the [project root](../../README.md).
