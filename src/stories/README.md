@@ -17,7 +17,7 @@
 - [`List.stories.tsx`](List.stories.tsx) previews link, button, people and history rows.
 - [`Badge.stories.tsx`](Badge.stories.tsx) previews neutral and accent tones.
 - [`Avatar.stories.tsx`](Avatar.stories.tsx) previews initials from a name or an email.
-- [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive and open-on-load dialogs.
+- [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive, single-action and open-on-load dialogs.
 - [`Alert.stories.tsx`](Alert.stories.tsx) previews info, success and error tones.
 - [`EmptyState.stories.tsx`](EmptyState.stories.tsx) previews message, title, icon and action.
 - [`Menu.stories.tsx`](Menu.stories.tsx) previews the Account menu (language radio items, a Privacy item that opens a Dialog, Sign out), alignment, actions, and narrow and wide bars.

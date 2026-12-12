@@ -15,7 +15,7 @@
 - [`List.tsx`](List.tsx) provides `List` and `ListRow` (leading, title, description lines, trailing; link, button or static).
 - [`Badge.tsx`](Badge.tsx) is an outlined pill with neutral and accent tones.
 - [`Avatar.tsx`](Avatar.tsx) shows initials derived from a name or email.
-- [`Dialog.tsx`](Dialog.tsx) is a native modal dialog with a destructive tone, Escape handling, initial focus on Cancel and focus return.
+- [`Dialog.tsx`](Dialog.tsx) is a native modal dialog with a destructive tone, Escape handling, initial focus on Cancel (or on the confirm button when `cancelLabel` is omitted, for a single-action notice) and focus return.
 - [`Alert.tsx`](Alert.tsx) shows info, success and error notices (`role=status` or `alert`).
 - [`EmptyState.tsx`](EmptyState.tsx) explains an empty list with an optional action.
 - [`Menu.tsx`](Menu.tsx) is a dropdown menu button (WAI-ARIA menu button pattern) with `MenuItem`, `MenuGroup`, `MenuSeparator` and radio items (`checked`); every focusable part is a menu item.

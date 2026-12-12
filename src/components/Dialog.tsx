@@ -9,8 +9,9 @@ export interface DialogProps {
   /** Extra content between the description and the actions, such as a summary. */
   children?: JSX.Element;
   confirmLabel: string;
-  cancelLabel: string;
-  /** Destructive paints the confirm button red (Tinta red). The cancel button is always the initial focus. */
+  /** Omit it for a notice with a single action: only the confirm button renders, and it takes the initial focus. Escape, the backdrop and onClose still close the dialog. */
+  cancelLabel?: string;
+  /** Destructive paints the confirm button red (Tinta red). With a cancel button, Cancel is always the initial focus. */
   tone?: 'default' | 'destructive';
   /** Disables both buttons while the confirmed work runs. */
   busy?: boolean;
@@ -19,7 +20,7 @@ export interface DialogProps {
   onClose: () => void;
 }
 
-/** A modal confirmation built on the native dialog element: focus is trapped by the browser, starts on Cancel and returns to the opener. */
+/** A modal confirmation built on the native dialog element: focus is trapped by the browser, starts on Cancel (or on the confirm button when there is no cancelLabel) and returns to the opener. */
 export function Dialog(props: DialogProps) {
   const id = createUniqueId();
   let dialog!: HTMLDialogElement;
@@ -45,8 +46,8 @@ export function Dialog(props: DialogProps) {
         <Show when={props.description}><p id={`${id}-description`} class="plz-dialog__description">{props.description}</p></Show>
         <Show when={props.children}><div class="plz-dialog__body">{props.children}</div></Show>
         <div class="plz-dialog__actions">
-          <Button type="button" variant="outline" data-plz-initial disabled={props.busy} onClick={() => props.onClose()}>{props.cancelLabel}</Button>
-          <Button type="button" variant="solid" accent={props.tone === 'destructive' ? 'red' : undefined} disabled={props.busy} onClick={() => props.onConfirm()}>{props.confirmLabel}</Button>
+          <Show when={props.cancelLabel}>{label => <Button type="button" variant="outline" data-plz-initial disabled={props.busy} onClick={() => props.onClose()}>{label()}</Button>}</Show>
+          <Button type="button" variant="solid" data-plz-initial={props.cancelLabel ? undefined : ''} accent={props.tone === 'destructive' ? 'red' : undefined} disabled={props.busy} onClick={() => props.onConfirm()}>{props.confirmLabel}</Button>
         </div>
       </div>
     </Show>

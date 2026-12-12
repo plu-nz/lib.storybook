@@ -22,6 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Destructive: Story = { args: { title: 'Delete this product?', description: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Cancel', tone: 'destructive' } };
+export const SingleAction: Story = { args: { title: 'Privacy', description: 'Only the data needed to run the service is stored.', confirmLabel: 'Got it', cancelLabel: undefined } };
 export const WithBody: Story = { args: { children: <p style={{ margin: 0 }}>Balance after: <strong>9</strong></p> } };
 export const OpenOnLoad: Story = { render: args => <Frame><Dialog {...args} open /></Frame> };
 export const Narrow: Story = { render: args => <Frame width="360px"><Demo title={args.title} description={args.description} confirmLabel={args.confirmLabel} cancelLabel={args.cancelLabel} /></Frame> };

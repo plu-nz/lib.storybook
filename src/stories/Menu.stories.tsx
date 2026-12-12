@@ -18,12 +18,12 @@ function AccountMenu(props: Omit<MenuProps, 'label' | 'children'>) {
         <For each={languages}>{lang => <MenuItem checked={language() === lang[0]} onSelect={() => setLanguage(lang[0])}>{lang[1]}</MenuItem>}</For>
       </MenuGroup>
       <MenuSeparator />
-      <MenuItem icon="settings" onSelect={() => setPrivacy(true)}>Privacy</MenuItem>
+      <MenuItem icon="lock" onSelect={() => setPrivacy(true)}>Privacy</MenuItem>
       <MenuSeparator />
       <MenuItem icon="sign-out" tone="destructive" onSelect={() => setSignedOut(true)}>Sign out</MenuItem>
     </Menu>
     <Dialog open={privacy()} title="Privacy" description="Only the data needed to run the service is stored, and it is never sold."
-      confirmLabel="Got it" cancelLabel="Close" onConfirm={() => setPrivacy(false)} onClose={() => setPrivacy(false)} />
+      confirmLabel="Got it" onConfirm={() => setPrivacy(false)} onClose={() => setPrivacy(false)} />
     {signedOut() && <span style={{ 'font-size': '.8125rem' }}>Signed out</span>}
   </>;
 }
