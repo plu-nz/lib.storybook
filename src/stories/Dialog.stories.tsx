@@ -1,0 +1,27 @@
+import type { Meta, StoryObj } from 'storybook-solidjs-vite';
+import { createSignal } from 'solid-js';
+import { Dialog, type DialogProps } from '../components/Dialog';
+import { Button } from '../components/Button';
+import { Frame } from './Frame';
+
+function Demo(props: Omit<DialogProps, 'open' | 'onClose' | 'onConfirm'>) {
+  const [open, setOpen] = createSignal(false);
+  return <>
+    <Button type="button" onClick={() => setOpen(true)}>Open dialog</Button>
+    <Dialog {...props} open={open()} onClose={() => setOpen(false)} onConfirm={() => setOpen(false)} />
+  </>;
+}
+const meta = {
+  title: 'Components/Dialog',
+  component: Dialog,
+  argTypes: { tone: { control: 'select', options: ['default', 'destructive'] }, busy: { control: 'boolean' }, open: { control: false }, onClose: { control: false }, onConfirm: { control: false } },
+  args: { title: 'Confirm movement?', description: 'Issue of 3 units of Moisturizing cream.', confirmLabel: 'Confirm', cancelLabel: 'Back', tone: 'default', open: false, onClose: () => undefined, onConfirm: () => undefined },
+  render: args => <Frame><Demo title={args.title} description={args.description} confirmLabel={args.confirmLabel} cancelLabel={args.cancelLabel} tone={args.tone} busy={args.busy}>{args.children}</Demo></Frame>,
+} satisfies Meta<typeof Dialog>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Playground: Story = {};
+export const Destructive: Story = { args: { title: 'Delete this product?', description: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Cancel', tone: 'destructive' } };
+export const WithBody: Story = { args: { children: <p style={{ margin: 0 }}>Balance after: <strong>9</strong></p> } };
+export const OpenOnLoad: Story = { render: args => <Frame><Dialog {...args} open /></Frame> };
+export const Narrow: Story = { render: args => <Frame width="360px"><Demo title={args.title} description={args.description} confirmLabel={args.confirmLabel} cancelLabel={args.cancelLabel} /></Frame> };

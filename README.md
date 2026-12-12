@@ -1,6 +1,6 @@
 # PLUNZ Storybook and component library
 
-Shared SolidJS components and Tinta design tokens for PLUNZ web apps. The initial library contains `Theme`, `Button`, `LinkButton`, `TextField`, and `Card`. Storybook documents their variants and lets designers change component props interactively.
+Shared SolidJS components and Tinta design tokens for PLUNZ web apps. The library contains `Theme`, `Button`, `LinkButton`, `TextField`, and `Card`, plus app-shell components: `Icon`, `TopBar`, `BottomNav`, `PageHeader`, `CardHeader`, `SelectField`, `NumberStepper`, `SegmentedControl`, `List`, `ListRow`, `Badge`, `Avatar`, `Dialog`, `Alert` and `EmptyState`. Storybook documents their variants and lets designers change component props interactively.
 
 Colors come from [Tinta](https://github.com/plu-nz/web.tinta/blob/main/src/palette.js), the PLUNZ palette (`src/palette.js` in `web.tinta` is the source of truth). `Theme` selects one of the 14 Tinta accents, the `dark` (default), `light`, or `system` mode, and square or rounded corners (default square). Solid buttons use `--plz-on-accent` so pastel accents stay readable in both modes. Components are scoped under `.plz-theme` so an app can adopt them gradually. Product copy and business behavior remain in each app.
 

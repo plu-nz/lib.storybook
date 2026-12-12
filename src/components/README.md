@@ -4,5 +4,19 @@
 - [`LinkButton.tsx`](LinkButton.tsx) styles navigation links with the same variants while retaining anchor semantics.
 - [`TextField.tsx`](TextField.tsx) associates a label, hint, and error with a native input.
 - [`Card.tsx`](Card.tsx) provides base and raised surfaces with two padding sizes.
+- [`Icon.tsx`](Icon.tsx) draws a named stroke icon (decorative unless given a label).
+- [`TopBar.tsx`](TopBar.tsx) is the sticky page banner with start and end slots.
+- [`BottomNav.tsx`](BottomNav.tsx) is the fixed section navigation with icons, `aria-current` and a click passthrough.
+- [`PageHeader.tsx`](PageHeader.tsx) holds the eyebrow, h1, description, actions and back slot of a page.
+- [`CardHeader.tsx`](CardHeader.tsx) is the heading of a section inside a Card, with an optional icon box and aside.
+- [`SelectField.tsx`](SelectField.tsx) wraps a native select with the TextField label, hint and error pattern.
+- [`NumberStepper.tsx`](NumberStepper.tsx) is a numeric input with minus and plus buttons and min, max and step.
+- [`SegmentedControl.tsx`](SegmentedControl.tsx) toggles one of a few options with `aria-pressed` and optional counts.
+- [`List.tsx`](List.tsx) provides `List` and `ListRow` (leading, title, description lines, trailing; link, button or static).
+- [`Badge.tsx`](Badge.tsx) is an outlined pill with neutral and accent tones.
+- [`Avatar.tsx`](Avatar.tsx) shows initials derived from a name or email.
+- [`Dialog.tsx`](Dialog.tsx) is a native modal dialog with a destructive tone, Escape handling, initial focus on Cancel and focus return.
+- [`Alert.tsx`](Alert.tsx) shows info, success and error notices (`role=status` or `alert`).
+- [`EmptyState.tsx`](EmptyState.tsx) explains an empty list with an optional action.
 
 All styles and theme parameters are defined in the [source index](../README.md).
