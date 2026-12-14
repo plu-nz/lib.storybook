@@ -1,0 +1,35 @@
+name: Deploy Storybook
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-storybook
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d9843893c0daa49287456b9efb2cd021
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test -n "$CLOUDFLARE_API_TOKEN"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:storybook
+      - run: pnpm exec wrangler deploy --dry-run
+      - run: pnpm exec wrangler deploy
+      - run: curl --fail --silent --show-error --retry 6 --retry-delay 3 https://storybook.plu.nz > /dev/null
