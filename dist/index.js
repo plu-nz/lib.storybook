@@ -132,6 +132,8 @@ var F = /* @__PURE__ */ g("<svg viewBox=\"0 0 24 24\"><path>"), I = {
 	info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 8h.01",
 	alert: "M12 4 3 20h18zM12 10v4M12 17h.01",
 	x: "M6 6l12 12M18 6 6 18",
+	file: "M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4M9 13h6M9 17h6",
+	"pull-request": "M6 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4M6 8v8M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M18 16V9a3 3 0 0 0-3-3h-3M14 3l-2 3 2 3",
 	settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"
 }, L = Object.keys(I);
 function R(e) {
@@ -636,39 +638,41 @@ var Ve = /* @__PURE__ */ g("<div><div class=plz-alert__content><div class=plz-al
 	error: "alert"
 };
 function Ke(e) {
-	let t = () => e.tone ?? "info", n = w(e, "tone", "title", "icon", "action", "class", "children", "role");
-	var r = Ve(), a = r.firstChild, o = a.firstChild, s = a.nextSibling;
-	return h(r, [n, {
+	let t = () => e.tone ?? "info", n = w(e, "tone", "title", "icon", "action", "class", "children", "role"), r = () => typeof e.icon == "string" && e.icon in I ? e.icon : e.icon ? Ge[t()] : void 0;
+	var a = Ve(), o = a.firstChild, s = o.firstChild, u = o.nextSibling;
+	return h(a, [n, {
 		get role() {
-			return t() === "error" ? "alert" : "status";
+			return e.role ?? (t() === "error" ? "alert" : "status");
 		},
 		get class() {
 			return `plz-alert plz-alert--${t()} ${e.class ?? ""}`;
 		}
-	}], !0), c(r, (() => {
-		var n = l(() => !!e.icon);
-		return () => n() ? (() => {
-			var e = He();
-			return c(e, i(R, {
+	}], !0), c(a, i(v, {
+		get when() {
+			return r();
+		},
+		children: (e) => (() => {
+			var t = He();
+			return c(t, i(R, {
 				get name() {
-					return Ge[t()];
+					return e();
 				},
 				size: 18
-			})), e;
-		})() : void 0;
-	})(), a), c(a, (() => {
+			})), t;
+		})()
+	}), o), c(o, (() => {
 		var t = l(() => !!e.title);
 		return () => t() ? (() => {
 			var t = Ue();
 			return c(t, () => e.title), t;
 		})() : void 0;
-	})(), o), c(o, () => e.children), c(r, (() => {
+	})(), s), c(s, () => e.children), c(a, (() => {
 		var t = l(() => !!e.action);
 		return () => t() ? (() => {
 			var t = We();
 			return c(t, () => e.action), t;
 		})() : void 0;
-	})(), s), r;
+	})(), u), a;
 }
 // src/components/EmptyState.tsx
 var qe = /* @__PURE__ */ g("<div><!><div class=plz-empty__message></div><!>"), Je = /* @__PURE__ */ g("<span class=plz-iconbox>"), Ye = /* @__PURE__ */ g("<p class=plz-empty__title>"), Xe = /* @__PURE__ */ g("<div class=plz-empty__action>");

@@ -22,7 +22,7 @@
 - [`Steps.tsx`](Steps.tsx) is a progress sequence with pending, current, running, done and failed states.
 - [`SearchField.tsx`](SearchField.tsx) is a search input with a leading icon and a clear button.
 - [`Dialog.tsx`](Dialog.tsx) is a native modal dialog (optionally a bottom sheet on phones, with a close button) with a destructive tone, Escape handling, initial focus on Cancel (or on the confirm button when `cancelLabel` is omitted, for a single-action notice) and focus return.
-- [`Alert.tsx`](Alert.tsx) shows info, success, warning and error notices (`role=status` or `alert`) with an optional icon and action.
+- [`Alert.tsx`](Alert.tsx) shows info, success, warning and error notices (`role=status` or `alert`) with an optional `role` override, an optional icon (the tone icon, or any Icon name) and an optional action.
 - [`EmptyState.tsx`](EmptyState.tsx) explains an empty list with an optional action.
 - [`Menu.tsx`](Menu.tsx) is a dropdown menu button (WAI-ARIA menu button pattern) with `MenuItem`, `MenuGroup`, `MenuSeparator` and radio items (`checked`); every focusable part is a menu item.
 

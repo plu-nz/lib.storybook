@@ -7,6 +7,7 @@ import { Meter } from '../components/Meter';
 import { Steps } from '../components/Steps';
 import { SearchField } from '../components/SearchField';
 import { Alert } from '../components/Alert';
+import { iconPaths } from '../components/Icon';
 import { Dialog } from '../components/Dialog';
 
 let dispose: (() => void) | undefined;
@@ -134,6 +135,21 @@ describe('Alert', () => {
     expect(plain!.querySelector('.plz-alert__action')).toBeNull();
     expect(rich!.querySelector('.plz-alert__icon svg')).not.toBeNull();
     expect(rich!.querySelector('.plz-alert__action button')?.textContent).toBe('Retry');
+  });
+});
+
+describe('Alert role and icon', () => {
+  it('lets the role override the tone default and keeps defaults when omitted', () => {
+    const host = mount(() => <><Alert tone="warning" role="alert">a</Alert><Alert tone="info" role="note">n</Alert><Alert tone="error" role="status">s</Alert><Alert tone="error">d</Alert></>);
+    expect(Array.from(host.querySelectorAll('.plz-alert')).map(el => el.getAttribute('role'))).toEqual(['alert', 'note', 'status', 'alert']);
+  });
+  it('draws the tone icon for true and the named icon for an Icon name', () => {
+    const path = (el: Element) => el.querySelector('.plz-alert__icon path')?.getAttribute('d');
+    const host = mount(() => <><Alert tone="info" icon>t</Alert><Alert tone="info" icon="lock">l</Alert><Alert tone="info" icon={false}>n</Alert></>);
+    const [tone, lock, none] = Array.from(host.querySelectorAll('.plz-alert'));
+    expect(path(tone!)).toBe(iconPaths.info);
+    expect(path(lock!)).toBe(iconPaths.lock);
+    expect(none!.querySelector('.plz-alert__icon')).toBeNull();
   });
 });
 
