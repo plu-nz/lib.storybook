@@ -10,6 +10,10 @@ export interface DialogProps {
     cancelLabel?: string;
     /** Destructive paints the confirm button red (Tinta red). With a cancel button, Cancel is always the initial focus. */
     tone?: 'default' | 'destructive';
+    /** Centered keeps a small modal at every width. Sheet docks the dialog to the bottom edge, full width with a rounded top, below 600px and is centered above it. */
+    variant?: 'centered' | 'sheet';
+    /** Accessible name of a close button in the top corner. Omit it for no close button; Escape and the backdrop still close. */
+    closeLabel?: string;
     /** Disables both buttons while the confirmed work runs. */
     busy?: boolean;
     onConfirm: () => void;

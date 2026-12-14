@@ -1,6 +1,7 @@
 import { createEffect, createUniqueId, onSettled, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { Button } from './Button';
+import { Icon } from './Icon';
 
 export interface DialogProps {
   open: boolean;
@@ -13,6 +14,10 @@ export interface DialogProps {
   cancelLabel?: string;
   /** Destructive paints the confirm button red (Tinta red). With a cancel button, Cancel is always the initial focus. */
   tone?: 'default' | 'destructive';
+  /** Centered keeps a small modal at every width. Sheet docks the dialog to the bottom edge, full width with a rounded top, below 600px and is centered above it. */
+  variant?: 'centered' | 'sheet';
+  /** Accessible name of a close button in the top corner. Omit it for no close button; Escape and the backdrop still close. */
+  closeLabel?: string;
   /** Disables both buttons while the confirmed work runs. */
   busy?: boolean;
   onConfirm: () => void;
@@ -37,12 +42,15 @@ export function Dialog(props: DialogProps) {
     }
   });
   onSettled(() => () => { if (dialog.open && typeof dialog.close === 'function') dialog.close(); });
-  return <dialog ref={dialog} class="plz-dialog" aria-labelledby={`${id}-title`} aria-describedby={props.description ? `${id}-description` : undefined}
+  return <dialog ref={dialog} class="plz-dialog" data-plz-variant={props.variant ?? 'centered'} aria-labelledby={`${id}-title`} aria-describedby={props.description ? `${id}-description` : undefined}
     onCancel={event => { event.preventDefault(); if (!props.busy) props.onClose(); }}
     onClick={event => { if (event.target === dialog && !props.busy) props.onClose(); }}>
     <Show when={props.open}>
       <div class="plz-dialog__panel">
-        <h2 id={`${id}-title`} class="plz-dialog__title">{props.title}</h2>
+        <div class="plz-dialog__head">
+          <h2 id={`${id}-title`} class="plz-dialog__title">{props.title}</h2>
+          <Show when={props.closeLabel}>{label => <button type="button" class="plz-dialog__close" aria-label={label()} disabled={props.busy} onClick={() => props.onClose()}><Icon name="x" size={18} /></button>}</Show>
+        </div>
         <Show when={props.description}><p id={`${id}-description`} class="plz-dialog__description">{props.description}</p></Show>
         <Show when={props.children}><div class="plz-dialog__body">{props.children}</div></Show>
         <div class="plz-dialog__actions">

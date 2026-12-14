@@ -15,12 +15,18 @@
 - [`NumberStepper.stories.tsx`](NumberStepper.stories.tsx) previews min, max, negative values, errors and disabled state.
 - [`SegmentedControl.stories.tsx`](SegmentedControl.stories.tsx) previews two and three options with counts.
 - [`List.stories.tsx`](List.stories.tsx) previews link, button, people and history rows.
-- [`Badge.stories.tsx`](Badge.stories.tsx) previews neutral and accent tones.
+- [`Badge.stories.tsx`](Badge.stories.tsx) previews neutral, accent and status tones.
 - [`Avatar.stories.tsx`](Avatar.stories.tsx) previews initials from a name or an email.
-- [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive, single-action and open-on-load dialogs.
-- [`Alert.stories.tsx`](Alert.stories.tsx) previews info, success and error tones.
+- [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive, single-action, open-on-load, close-button and bottom-sheet dialogs.
+- [`Alert.stories.tsx`](Alert.stories.tsx) previews info, success, warning and error tones, icons and an action.
 - [`EmptyState.stories.tsx`](EmptyState.stories.tsx) previews message, title, icon and action.
 - [`Menu.stories.tsx`](Menu.stories.tsx) previews the Account menu (language radio items, a Privacy item that opens a Dialog, Sign out), alignment, actions, and narrow and wide bars.
-- [`Frame.tsx`](Frame.tsx) is the shared story wrapper that sets the Theme and a width.
+- [`Toggle.stories.tsx`](Toggle.stories.tsx) previews off, on, with and without state text, disabled, light and square corners.
+- [`Chip.stories.tsx`](Chip.stories.tsx) previews tags, filter chips, monospace chips and disabled.
+- [`Kbd.stories.tsx`](Kbd.stories.tsx) previews single keys and shortcuts.
+- [`Meter.stories.tsx`](Meter.stories.tsx) previews values and tones.
+- [`Steps.stories.tsx`](Steps.stories.tsx) previews pending, deploying, live and failed sequences.
+- [`SearchField.stories.tsx`](SearchField.stories.tsx) previews empty, filled and disabled search.
+- [`Frame.tsx`](Frame.tsx) is the shared story wrapper that sets the Theme (and optionally the light mode) and a width.
 
 Run `pnpm storybook` from the [project root](../../README.md).

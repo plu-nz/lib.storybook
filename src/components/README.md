@@ -13,10 +13,16 @@
 - [`NumberStepper.tsx`](NumberStepper.tsx) is a numeric input with minus and plus buttons and min, max and step.
 - [`SegmentedControl.tsx`](SegmentedControl.tsx) toggles one of a few options with `aria-pressed` and optional counts.
 - [`List.tsx`](List.tsx) provides `List` and `ListRow` (leading, title, description lines, trailing; link, button or static).
-- [`Badge.tsx`](Badge.tsx) is an outlined pill with neutral and accent tones.
+- [`Badge.tsx`](Badge.tsx) is an outlined pill with neutral, accent, success, warning and danger tones.
 - [`Avatar.tsx`](Avatar.tsx) shows initials derived from a name or email.
-- [`Dialog.tsx`](Dialog.tsx) is a native modal dialog with a destructive tone, Escape handling, initial focus on Cancel (or on the confirm button when `cancelLabel` is omitted, for a single-action notice) and focus return.
-- [`Alert.tsx`](Alert.tsx) shows info, success and error notices (`role=status` or `alert`).
+- [`Toggle.tsx`](Toggle.tsx) is a controlled on/off switch (`role=switch`) with an optional visible state text.
+- [`Chip.tsx`](Chip.tsx) is a compact tag, or a filter chip (`aria-pressed`, check mark) when given `onSelectedChange`.
+- [`Kbd.tsx`](Kbd.tsx) is a keyboard key cap.
+- [`Meter.tsx`](Meter.tsx) is a thin bounded bar (`role=meter`) such as a rollout percentage.
+- [`Steps.tsx`](Steps.tsx) is a progress sequence with pending, current, running, done and failed states.
+- [`SearchField.tsx`](SearchField.tsx) is a search input with a leading icon and a clear button.
+- [`Dialog.tsx`](Dialog.tsx) is a native modal dialog (optionally a bottom sheet on phones, with a close button) with a destructive tone, Escape handling, initial focus on Cancel (or on the confirm button when `cancelLabel` is omitted, for a single-action notice) and focus return.
+- [`Alert.tsx`](Alert.tsx) shows info, success, warning and error notices (`role=status` or `alert`) with an optional icon and action.
 - [`EmptyState.tsx`](EmptyState.tsx) explains an empty list with an optional action.
 - [`Menu.tsx`](Menu.tsx) is a dropdown menu button (WAI-ARIA menu button pattern) with `MenuItem`, `MenuGroup`, `MenuSeparator` and radio items (`checked`); every focusable part is a menu item.
 

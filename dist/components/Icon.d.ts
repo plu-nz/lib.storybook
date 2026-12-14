@@ -18,6 +18,9 @@ export declare const iconPaths: {
     readonly check: "m5 12 5 5 9-10";
     readonly lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4";
     readonly 'sign-out': "M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9";
+    readonly info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 8h.01";
+    readonly alert: "M12 4 3 20h18zM12 10v4M12 17h.01";
+    readonly x: "M6 6l12 12M18 6 6 18";
     readonly settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6";
 };
 export declare const iconNames: IconName[];
