@@ -8,7 +8,7 @@
 
 - [`Icon.stories.tsx`](Icon.stories.tsx) previews every icon and the labeled form.
 - [`TopBar.stories.tsx`](TopBar.stories.tsx) previews start and end slots at narrow and wide widths.
-- [`BottomNav.stories.tsx`](BottomNav.stories.tsx) previews navigation items, the current page and the click handler.
+- [`BottomNav.stories.tsx`](BottomNav.stories.tsx) previews navigation items, the current page, the click handler and button tabs.
 - [`PageHeader.stories.tsx`](PageHeader.stories.tsx) previews eyebrow, description, actions and back link.
 - [`CardHeader.stories.tsx`](CardHeader.stories.tsx) previews icon box, description and aside.
 - [`SelectField.stories.tsx`](SelectField.stories.tsx) previews label, hint, error, disabled and inline variants.
@@ -18,6 +18,7 @@
 - [`Badge.stories.tsx`](Badge.stories.tsx) previews neutral, accent and status tones.
 - [`Avatar.stories.tsx`](Avatar.stories.tsx) previews initials from a name or an email.
 - [`Dialog.stories.tsx`](Dialog.stories.tsx) previews default, destructive, single-action, open-on-load, close-button and bottom-sheet dialogs.
+- [`Sheet.stories.tsx`](Sheet.stories.tsx) previews the form sheet, long scrolling content, a single action, open-on-load, the phone viewport and light mode.
 - [`Alert.stories.tsx`](Alert.stories.tsx) previews info, success, warning and error tones, icons, custom icons, role overrides and an action.
 - [`EmptyState.stories.tsx`](EmptyState.stories.tsx) previews message, title, icon and action.
 - [`Menu.stories.tsx`](Menu.stories.tsx) previews the Account menu (language radio items, a Privacy item that opens a Dialog, Sign out), alignment, actions, and narrow and wide bars.

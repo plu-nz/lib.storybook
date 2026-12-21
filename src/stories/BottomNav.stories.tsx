@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from 'storybook-solidjs-vite';
 import { BottomNav, type BottomNavItem } from '../components/BottomNav';
+import { createSignal } from 'solid-js';
 import { Frame, wide } from './Frame';
 
 const items: BottomNavItem[] = [
@@ -24,3 +25,9 @@ export const ThreeItems: Story = { args: { items: items.slice(0, 3) } };
 export const Narrow: Story = { globals: { viewport: { value: 'mobile1', isRotated: false } } };
 export const Wide: Story = { render: args => <Frame width={wide} contain><BottomNav {...args} /></Frame> };
 export const ClickHandler: Story = { args: { items: items.map(i => ({ ...i, onClick: (e: MouseEvent) => { e.preventDefault(); console.log('navigate', i.href); } })) } };
+const tabs: BottomNavItem[] = items.slice(0, 4).map(({ href: _href, current: _current, ...rest }) => ({ ...rest, value: rest.label.toLowerCase() }));
+/** Items without href are buttons: the nav value marks the active one with aria-current="page" and onSelect receives the clicked value. Use it for in-page tabs. */
+export const Tabs: Story = { render: args => {
+  const [value, setValue] = createSignal('move');
+  return <Frame width="100%" contain><BottomNav {...args} items={tabs} value={value()} onSelect={setValue} /></Frame>;
+} };

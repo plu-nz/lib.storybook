@@ -16,6 +16,7 @@ export { List, ListRow, type ListProps, type ListRowProps } from './components/L
 export { Badge, type BadgeProps } from './components/Badge';
 export { Avatar, initials, type AvatarProps } from './components/Avatar';
 export { Dialog, type DialogProps } from './components/Dialog';
+export { Sheet, type SheetProps } from './components/Sheet';
 export { Alert, type AlertProps } from './components/Alert';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { Menu, MenuItem, MenuGroup, MenuSeparator, type MenuProps, type MenuItemProps } from './components/Menu';
